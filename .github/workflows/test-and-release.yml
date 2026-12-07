@@ -1,3 +1,4 @@
+
 name: Test and Release
 
 on:
@@ -53,5 +54,3 @@ jobs:
         with:
           node-version: "24.x"
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          # Only needed for the very first npm release; afterwards switch to npm Trusted Publishing and delete the secret
-          npm-token: ${{ secrets.NPM_TOKEN }}
