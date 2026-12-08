@@ -209,7 +209,10 @@ yellow from `yellow_w` (300 W).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.9.2
 
+- Public 
+  
 ### 0.9.1
 
 - Adapter requires admin >= 7.8.23 now.
