@@ -68,6 +68,19 @@
       }
     ],
     "news": {
+      "0.9.2": {
+        "en": "Preparation for public npm release.",
+        "de": "Vorbereitung der öffentlichen npm-Veröffentlichung.",
+        "ru": "Подготовка к публичной публикации npm.",
+        "pt": "Preparação para publicação pública no npm.",
+        "nl": "Voorbereiding voor openbare npm-publicatie.",
+        "fr": "Préparation de la publication publique sur npm.",
+        "it": "Preparazione per la pubblicazione pubblica su npm.",
+        "es": "Preparación para la publicación pública en npm.",
+        "pl": "Przygotowanie do publicznej publikacji w npm.",
+        "uk": "Підготовка до публічної публікації npm.",
+        "zh-cn": "准备在 npm 上公开发布。"
+      },
       "0.9.1": {
         "en": "Maintenance release for the ioBroker repository check: updated dependencies, tests with Node.js 22, 24 and 26, responsive admin layout, author contact data. Requires admin 7.8.23 or newer.",
         "de": "Wartungsversion für den ioBroker-Repository-Check: Abhängigkeiten aktualisiert, Tests mit Node.js 22, 24 und 26, responsives Admin-Layout, Kontaktdaten des Autors. Benötigt Admin 7.8.23 oder neuer.",
