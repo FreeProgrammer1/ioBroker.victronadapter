@@ -209,6 +209,11 @@ yellow from `yellow_w` (300 W).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.9.5
+
+- Moved the internal object translation dictionary outside the reserved i18n directory to resolve repository checker E5602.
+- All eleven object languages, migration behavior and adapter functionality remain unchanged.
+
 ### 0.9.4
 
 - Added names and descriptions in all eleven recommended ioBroker languages for built-in states and channels (E6001).

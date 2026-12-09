@@ -31,6 +31,17 @@ describe('adapter metadata', () => {
         }
     });
 
+    it('keeps the internal multilingual dictionary outside the reserved i18n directory', () => {
+        assert.equal(fs.existsSync(path.join(root, 'lib/i18n')), false);
+        assert.equal(fs.existsSync(path.join(root, 'lib/object-translations.json')), true);
+        for (const language of ['en', 'de']) {
+            assert.equal(fs.existsSync(path.join(root, `admin/i18n/${language}.json`)), true);
+        }
+        const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
+        assert.equal(lock.version, pkg.version);
+        assert.equal(lock.packages[''].version, pkg.version);
+    });
+
     it('contains clean canonical Lovelace files only', () => {
         assert.equal(fs.existsSync(path.join(root, 'lovelace/victronadapter-card.js')), true);
         assert.equal(fs.existsSync(path.join(root, 'lovelace/victronadapter-flow.yaml')), true);

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "victronadapter",
-    "version": "0.9.4",
+    "version": "0.9.5",
     "titleLang": {
       "en": "Victron",
       "de": "Victron",
@@ -68,6 +68,19 @@
       }
     ],
     "news": {
+      "0.9.5": {
+        "en": "Fixed repository checker compatibility by relocating the internal object translation dictionary.",
+        "de": "Kompatibilität mit dem Repository Checker durch Verlagerung der internen Objektübersetzungen korrigiert.",
+        "ru": "Исправлена совместимость с Repository Checker: перемещён внутренний словарь переводов объектов.",
+        "pt": "Corrigida a compatibilidade com o Repository Checker ao mover o dicionário interno de traduções de objetos.",
+        "nl": "Compatibiliteit met de Repository Checker hersteld door het interne woordenboek voor objectvertalingen te verplaatsen.",
+        "fr": "Compatibilité avec Repository Checker corrigée en déplaçant le dictionnaire interne de traduction des objets.",
+        "it": "Corretta la compatibilità con Repository Checker spostando il dizionario interno delle traduzioni degli oggetti.",
+        "es": "Corregida la compatibilidad con Repository Checker al mover el diccionario interno de traducciones de objetos.",
+        "pl": "Poprawiono zgodność z Repository Checker przez przeniesienie wewnętrznego słownika tłumaczeń obiektów.",
+        "uk": "Виправлено сумісність із Repository Checker шляхом перенесення внутрішнього словника перекладів об’єктів.",
+        "zh-cn": "移动内部对象翻译字典，修复与 Repository Checker 的兼容性。"
+      },
       "0.9.4": {
         "en": "Added multilingual object names and descriptions and migration of existing object metadata.",
         "de": "Mehrsprachige Datenpunktnamen und Beschreibungen sowie Migration vorhandener Objektmetadaten ergänzt.",
@@ -80,19 +93,6 @@
         "pl": "Dodano wielojęzyczne nazwy i opisy obiektów oraz migrację istniejących metadanych.",
         "uk": "Додано багатомовні назви й описи об’єктів та міграцію наявних метаданих.",
         "zh-cn": "新增多语言对象名称和描述，并迁移现有对象元数据。"
-      },
-      "0.9.3": {
-        "en": "Fixed the release workflow and updated package dependencies.",
-        "de": "Veröffentlichungsworkflow korrigiert und Paketabhängigkeiten aktualisiert.",
-        "ru": "Исправлен процесс выпуска и обновлены зависимости.",
-        "pt": "Fluxo de publicação corrigido e dependências atualizadas.",
-        "nl": "Releaseworkflow gecorrigeerd en afhankelijkheden bijgewerkt.",
-        "fr": "Processus de publication corrigé et dépendances mises à jour.",
-        "it": "Processo di rilascio corretto e dipendenze aggiornate.",
-        "es": "Flujo de publicación corregido y dependencias actualizadas.",
-        "pl": "Poprawiono proces wydawania i zaktualizowano zależności.",
-        "uk": "Виправлено процес випуску та оновлено залежності.",
-        "zh-cn": "修复发布流程并更新软件包依赖。"
       }
     },
     "licenseInformation": {
