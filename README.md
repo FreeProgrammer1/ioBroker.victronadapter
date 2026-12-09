@@ -21,7 +21,7 @@ Multi RS, AC system), discovers the connected services automatically and calcula
 
 ## Requirements
 
-- Node.js 22 or newer, js-controller 6.0.11 or newer, Admin 7.6.20 or newer
+- Node.js 22 or newer, js-controller 6.0.11 or newer, Admin 7.8.23 or newer
 - GX device with **Modbus TCP enabled** (Settings → Integrations → Modbus TCP server)
 - Network access from ioBroker to the GX device (TCP port 502)
 
@@ -209,7 +209,22 @@ yellow from `yellow_w` (300 W).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.9.4
 
+- Added names and descriptions in all eleven recommended ioBroker languages for built-in states and channels (E6001).
+- Existing bilingual object metadata is completed on adapter startup, without changing state IDs or values; user-defined labels are preserved.
+- Added regression tests for translations and metadata migration.
+
+### 0.9.3
+
+- Fixed release workflow.
+- Migrated to npm Trusted Publishing.
+- Updated package-lock.json.
+  
+### 0.9.2
+
+- Public 
+  
 ### 0.9.1
 
 - Adapter requires admin >= 7.8.23 now.

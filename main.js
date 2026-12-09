@@ -7,6 +7,7 @@ const ioPackage = require('./io-package.json');
 const { ModbusTcpClient } = require('./lib/modbusClient');
 const { EnergyStatistics, ENERGY_KEYS } = require('./lib/statistics');
 const { fetchVrmDays } = require('./lib/vrm');
+const { localize, completeExisting } = require('./lib/i18n');
 const {
     SYSTEM_REGISTERS,
     FLOW_STATES,
@@ -28,7 +29,7 @@ const CUSTOM_REGISTER_TYPES = ['uint16', 'int16', 'uint32', 'int32'];
  * @param {string} de German text
  */
 function t(en, de) {
-    return { en, de };
+    return localize(en, de);
 }
 
 const LIVE_NAMES_EN = {
@@ -137,6 +138,7 @@ class VictronAdapter extends utils.Adapter {
             this.setupVrmSync();
             await this.createControlObjects();
             await this.createCustomRegisterObjects();
+            await this.migrateObjectTranslations();
             await this.removeLegacyRawObjects();
             await this.installLovelaceCard();
 
@@ -268,6 +270,7 @@ class VictronAdapter extends utils.Adapter {
                 unitId,
                 name: label,
                 nameDe: label,
+                userDefinedName: Boolean(String(row.name || '').trim()),
                 address,
                 type,
                 scale,
@@ -373,6 +376,47 @@ class VictronAdapter extends utils.Adapter {
             });
         } else {
             await this.setObjectNotExistsAsync(objectId, nextObject);
+        }
+    }
+
+    /** Update old localized metadata without touching states, custom settings or foreign objects. */
+    async migrateObjectTranslations() {
+        const prefix = `${this.namespace}.`;
+        let updated = 0;
+        try {
+            const objects = await this.getAdapterObjectsAsync();
+            for (const [id, object] of Object.entries(objects || {})) {
+                if (this.isStopping) {
+                    break;
+                }
+                if (!id.startsWith(prefix) || !object || !object.common) {
+                    continue;
+                }
+                if (object.type !== 'state' && object.type !== 'channel' && object.type !== 'device') {
+                    continue;
+                }
+                const common = {};
+                for (const field of ['name', 'desc']) {
+                    const value = completeExisting(object.common[field]);
+                    if (value) {
+                        common[field] = value;
+                    }
+                }
+                if (Object.keys(common).length === 0) {
+                    continue;
+                }
+                try {
+                    await this.extendObjectAsync(id.slice(prefix.length), { common });
+                    updated++;
+                } catch (error) {
+                    this.log.warn(`Could not update translations of ${id}: ${error.message}`);
+                }
+            }
+            if (updated) {
+                this.log.info(`Updated translations of ${updated} existing objects.`);
+            }
+        } catch (error) {
+            this.log.warn(`Could not migrate object translations: ${error.message}`);
         }
     }
 
@@ -2388,7 +2432,7 @@ class VictronAdapter extends utils.Adapter {
         }
         await this.ensureChannelObject(
             profileChannel,
-            profile.name,
+            t(profile.name, profile.name),
             t(
                 `Automatically detected Victron profile: ${profile.name}.`,
                 `Automatisch erkanntes Victron-Profil: ${profile.name}.`
@@ -2533,7 +2577,7 @@ class VictronAdapter extends utils.Adapter {
             await this.ensureChannelObject(
                 `statistics.${period}`,
                 t(`Statistics ${periodEn}`, `Statistik ${periodDe}`),
-                t('', '')
+                t(`Statistics ${periodEn}.`, `Statistik ${periodDe}.`)
             );
             for (const [key, [en, de]] of Object.entries(VictronAdapter.STAT_FIELDS)) {
                 await this.ensureStateObject(

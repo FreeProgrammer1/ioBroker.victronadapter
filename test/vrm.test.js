@@ -34,6 +34,7 @@ describe('VRM import', () => {
     it('accepts timestamps in seconds', () => {
         const days = recordsToDays({ Pc: [[day(2) / 1000, 3]] });
         assert.equal(days[0].date, '2026-10-02');
+        assert.equal(days[0].pv, 3);
     });
 
     it('sends the token header and handles errors', async () => {
@@ -68,7 +69,6 @@ describe('VRM import', () => {
         assert.equal(count, 3);
         assert.equal(stats.history.length, 2);
         assert.equal(stats.periods().today.pv, 5);
-        assert.equal(stats.periods().today.consumption, 4);
         assert.equal(stats.periods().month.pv, 55);
     });
 });

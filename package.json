@@ -1,6 +1,6 @@
 {
   "name": "iobroker.victronadapter",
-  "version": "0.9.1",
+  "version": "0.9.4",
   "description": "ioBroker adapter for Victron GX and Cerbo GX systems via Modbus TCP",
   "author": {
     "name": "FreeProgrammer1",
@@ -34,7 +34,7 @@
   },
   "scripts": {
     "test": "npm run test:js && npm run test:unit && npm run test:package",
-    "test:js": "node --check main.js && node --check lib/modbusClient.js && node --check lib/registerMap.js && node --check lovelace/victronadapter-card.js",
+    "test:js": "node --check main.js && node --check lib/modbusClient.js && node --check lib/registerMap.js && node --check lib/i18n.js && node --check lovelace/victronadapter-card.js",
     "test:unit": "node --test test/*.test.js",
     "test:package": "mocha test/package --exit",
     "test:integration": "mocha test/integration --exit",
