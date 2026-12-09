@@ -209,6 +209,12 @@ yellow from `yellow_w` (300 W).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.9.3
+
+- Fixed release workflow.
+- Migrated to npm Trusted Publishing.
+- Updated package-lock.json.
+  
 ### 0.9.2
 
 - Public 
