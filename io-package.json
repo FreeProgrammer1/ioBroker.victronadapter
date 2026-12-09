@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "victronadapter",
-    "version": "0.9.2",
+    "version": "0.9.3",
     "titleLang": {
       "en": "Victron",
       "de": "Victron",
@@ -68,18 +68,18 @@
       }
     ],
     "news": {
-      "0.9.2": {
-        "en": "Preparation for public npm release.",
-        "de": "Vorbereitung der öffentlichen npm-Veröffentlichung.",
-        "ru": "Подготовка к публичной публикации npm.",
-        "pt": "Preparação para publicação pública no npm.",
-        "nl": "Voorbereiding voor openbare npm-publicatie.",
-        "fr": "Préparation de la publication publique sur npm.",
-        "it": "Preparazione per la pubblicazione pubblica su npm.",
-        "es": "Preparación para la publicación pública en npm.",
-        "pl": "Przygotowanie do publicznej publikacji w npm.",
-        "uk": "Підготовка до публічної публікації npm.",
-        "zh-cn": "准备在 npm 上公开发布。"
+      "0.9.3": {
+        "en": "Fixed the release workflow and updated package dependencies.",
+        "de": "Veröffentlichungsworkflow korrigiert und Paketabhängigkeiten aktualisiert.",
+        "ru": "Исправлен процесс выпуска и обновлены зависимости.",
+        "pt": "Fluxo de publicação corrigido e dependências atualizadas.",
+        "nl": "Releaseworkflow gecorrigeerd en afhankelijkheden bijgewerkt.",
+        "fr": "Processus de publication corrigé et dépendances mises à jour.",
+        "it": "Processo di rilascio corretto e dipendenze aggiornate.",
+        "es": "Flujo de publicación corregido y dependencias actualizadas.",
+        "pl": "Poprawiono proces wydawania i zaktualizowano zależności.",
+        "uk": "Виправлено процес випуску та оновлено залежності.",
+        "zh-cn": "修复发布流程并更新软件包依赖。"
       }
     },
     "licenseInformation": {
