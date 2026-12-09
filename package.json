@@ -1,62 +1,56 @@
 {
-  "name": "iobroker.victronadapter",
-  "version": "0.9.5",
-  "description": "ioBroker adapter for Victron GX and Cerbo GX systems via Modbus TCP",
+  "name": "iobroker.eseecloud-local",
+  "version": "0.2.4",
+  "description": "Local KP2P camera streams from EseeCloud NVRs for ioBroker (MJPEG, snapshot, player, PTZ) without cloud",
   "author": {
     "name": "FreeProgrammer1",
     "email": "freeprogrammer1@mail.de"
   },
+  "homepage": "https://github.com/FreeProgrammer1/ioBroker.eseecloud-local",
   "license": "MIT",
-  "homepage": "https://github.com/FreeProgrammer1/ioBroker.victronadapter#readme",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/FreeProgrammer1/ioBroker.victronadapter.git"
-  },
-  "bugs": {
-    "url": "https://github.com/FreeProgrammer1/ioBroker.victronadapter/issues"
-  },
   "keywords": [
     "ioBroker",
-    "victron",
-    "cerbo",
-    "gx",
-    "modbus",
-    "modbus-tcp",
-    "energy",
-    "ess",
-    "pv",
-    "battery",
-    "solar"
+    "adapter",
+    "camera",
+    "nvr",
+    "kp2p",
+    "eseecloud",
+    "mjpeg",
+    "ptz"
   ],
-  "main": "main.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FreeProgrammer1/ioBroker.eseecloud-local.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FreeProgrammer1/ioBroker.eseecloud-local/issues"
+  },
   "engines": {
     "node": ">=22"
   },
-  "scripts": {
-    "test": "npm run test:js && npm run test:unit && npm run test:package",
-    "test:js": "node --check main.js && node --check lib/modbusClient.js && node --check lib/registerMap.js && node --check lib/i18n.js && node --check lovelace/victronadapter-card.js",
-    "test:unit": "node --test test/*.test.js",
-    "test:package": "mocha test/package --exit",
-    "test:integration": "mocha test/integration --exit",
-    "lint": "eslint .",
-    "adapter-check": "npx --yes @iobroker/repochecker https://github.com/FreeProgrammer1/ioBroker.victronadapter --local"
-  },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3"
+    "@iobroker/adapter-core": "^3.4.3",
+    "ffmpeg-static": "^5.3.0"
   },
   "devDependencies": {
-    "@iobroker/adapter-dev": "^1.5.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/testing": "^6.3.0",
-    "@tsconfig/node22": "^22.0.5",
-    "@types/node": "^22.0.0"
+    "@iobroker/testing": "^6.3.4"
   },
+  "main": "main.js",
   "files": [
     "admin/",
     "lib/",
-    "lovelace/",
+    "licenses/",
     "main.js",
     "io-package.json",
     "LICENSE"
-  ]
+  ],
+  "scripts": {
+    "test:js": "node --test test/*.test.js",
+    "test:unit": "node --test test/*.test.js",
+    "test:package": "node test/mocha.js test/package.js --exit",
+    "test:integration": "node test/mocha.js test/integration.js --exit",
+    "test": "npm run test:js && npm run test:package",
+    "lint": "eslint -c eslint.config.mjs ."
+  }
 }

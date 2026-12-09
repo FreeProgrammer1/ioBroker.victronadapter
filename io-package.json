@@ -1,185 +1,507 @@
 {
-  "common": {
-    "name": "victronadapter",
-    "version": "0.9.5",
-    "titleLang": {
-      "en": "Victron",
-      "de": "Victron",
-      "ru": "Victron",
-      "pt": "Victron",
-      "nl": "Victron",
-      "fr": "Victron",
-      "it": "Victron",
-      "es": "Victron",
-      "pl": "Victron",
-      "uk": "Victron",
-      "zh-cn": "Victron"
-    },
-    "desc": {
-      "en": "Reads Victron GX and Cerbo GX systems via Modbus TCP and provides dashboard states, controls, discovery and Lovelace energy cards.",
-      "de": "Liest Victron GX- und Cerbo-GX-Systeme per Modbus TCP und stellt Dashboard-Datenpunkte, Steuerung, Gerätesuche und Lovelace-Energiekarten bereit.",
-      "ru": "Считывает системы Victron GX и Cerbo GX через Modbus TCP и предоставляет состояния панели, управление, поиск и карты Lovelace.",
-      "pt": "Lê sistemas Victron GX e Cerbo GX via Modbus TCP e fornece estados de painel, controle, descoberta e cartões Lovelace.",
-      "nl": "Leest Victron GX- en Cerbo GX-systemen via Modbus TCP en biedt dashboard-states, bediening, detectie en Lovelace-kaarten.",
-      "fr": "Lit les systèmes Victron GX et Cerbo GX via Modbus TCP et fournit des états, commandes, découverte et cartes Lovelace.",
-      "it": "Legge sistemi Victron GX e Cerbo GX tramite Modbus TCP e fornisce stati dashboard, controllo, rilevamento e schede Lovelace.",
-      "es": "Lee sistemas Victron GX y Cerbo GX mediante Modbus TCP y proporciona estados, control, detección y tarjetas Lovelace.",
-      "pl": "Odczytuje systemy Victron GX i Cerbo GX przez Modbus TCP oraz udostępnia stany, sterowanie, wykrywanie i karty Lovelace.",
-      "uk": "Зчитує системи Victron GX і Cerbo GX через Modbus TCP та надає стани, керування, виявлення і карти Lovelace.",
-      "zh-cn": "通过 Modbus TCP 读取 Victron GX 和 Cerbo GX 系统，并提供仪表板状态、控制、发现和 Lovelace 能源卡。"
-    },
-    "authors": [
-      "FreeProgrammer1 freeprogrammer1@mail.de"
-    ],
-    "keywords": [
-      "victron",
-      "cerbo",
-      "gx",
-      "modbus",
-      "energy",
-      "ess",
-      "pv",
-      "battery",
-      "solar"
-    ],
-    "platform": "Javascript/Node.js",
-    "mode": "daemon",
-    "icon": "victronadapter.svg",
-    "enabled": false,
-    "extIcon": "https://raw.githubusercontent.com/FreeProgrammer1/ioBroker.victronadapter/main/admin/victronadapter.svg",
-    "readme": "https://github.com/FreeProgrammer1/ioBroker.victronadapter/blob/main/README.md",
-    "loglevel": "info",
-    "type": "energy",
-    "compact": true,
-    "connectionType": "local",
-    "dataSource": "poll",
-    "adminUI": {
-      "config": "json"
-    },
-    "supportStopInstance": true,
-    "dependencies": [
-      {
-        "js-controller": ">=6.0.11"
-      }
-    ],
-    "globalDependencies": [
-      {
-        "admin": ">=7.8.23"
-      }
-    ],
-    "news": {
-      "0.9.5": {
-        "en": "Fixed repository checker compatibility by relocating the internal object translation dictionary.",
-        "de": "Kompatibilität mit dem Repository Checker durch Verlagerung der internen Objektübersetzungen korrigiert.",
-        "ru": "Исправлена совместимость с Repository Checker: перемещён внутренний словарь переводов объектов.",
-        "pt": "Corrigida a compatibilidade com o Repository Checker ao mover o dicionário interno de traduções de objetos.",
-        "nl": "Compatibiliteit met de Repository Checker hersteld door het interne woordenboek voor objectvertalingen te verplaatsen.",
-        "fr": "Compatibilité avec Repository Checker corrigée en déplaçant le dictionnaire interne de traduction des objets.",
-        "it": "Corretta la compatibilità con Repository Checker spostando il dizionario interno delle traduzioni degli oggetti.",
-        "es": "Corregida la compatibilidad con Repository Checker al mover el diccionario interno de traducciones de objetos.",
-        "pl": "Poprawiono zgodność z Repository Checker przez przeniesienie wewnętrznego słownika tłumaczeń obiektów.",
-        "uk": "Виправлено сумісність із Repository Checker шляхом перенесення внутрішнього словника перекладів об’єктів.",
-        "zh-cn": "移动内部对象翻译字典，修复与 Repository Checker 的兼容性。"
-      },
-      "0.9.4": {
-        "en": "Added multilingual object names and descriptions and migration of existing object metadata.",
-        "de": "Mehrsprachige Datenpunktnamen und Beschreibungen sowie Migration vorhandener Objektmetadaten ergänzt.",
-        "ru": "Добавлены многоязычные имена и описания объектов и миграция существующих метаданных.",
-        "pt": "Adicionados nomes e descrições multilíngues de objetos e migração de metadados existentes.",
-        "nl": "Meertalige objectnamen en beschrijvingen en migratie van bestaande metadata toegevoegd.",
-        "fr": "Ajout de noms et descriptions multilingues des objets et de la migration des métadonnées existantes.",
-        "it": "Aggiunti nomi e descrizioni multilingue degli oggetti e migrazione dei metadati esistenti.",
-        "es": "Añadidos nombres y descripciones multilingües de objetos y migración de metadatos existentes.",
-        "pl": "Dodano wielojęzyczne nazwy i opisy obiektów oraz migrację istniejących metadanych.",
-        "uk": "Додано багатомовні назви й описи об’єктів та міграцію наявних метаданих.",
-        "zh-cn": "新增多语言对象名称和描述，并迁移现有对象元数据。"
-      }
-    },
-    "licenseInformation": {
-      "license": "MIT",
-      "type": "free"
-    },
-    "tier": 3
-  },
-  "native": {
-    "host": "192.168.0.50",
-    "port": 502,
-    "pollInterval": 2000,
-    "timeout": 3000,
-    "unitIdSystem": 100,
-    "enableDeviceScan": true,
-    "scanInterval": 300000,
-    "allowWrites": false,
-    "controlUnitId": 100,
-    "useNewSetpoint": true,
-    "legacySetpointEnabled": false,
-    "writeSafetyMinW": -30000,
-    "writeSafetyMaxW": 30000,
-    "installLovelaceCard": false,
-    "lovelaceInstance": "lovelace.0",
-    "scanUnitIds": "100,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247",
-    "customRegisters": [],
-    "priceImport": 0.32,
-    "priceExport": 0.08,
-    "batteryCapacityKwh": 0,
-    "forecastTodayStateId": "",
-    "forecastUnit": "kWh",
-    "vrmEnabled": false,
-    "vrmSiteId": "",
-    "vrmToken": ""
-  },
-  "objects": [],
-  "instanceObjects": [
-    {
-      "_id": "info",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Information",
-          "de": "Information",
-          "ru": "Информация",
-          "pt": "Informação",
-          "nl": "Informatie",
-          "fr": "Informations",
-          "it": "Informazioni",
-          "es": "Información",
-          "pl": "Informacje",
-          "uk": "Інформація",
-          "zh-cn": "信息"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "info.connection",
-      "type": "state",
-      "common": {
-        "role": "indicator.connected",
-        "name": {
-          "en": "Connection to Victron GX Modbus TCP",
-          "de": "Verbindung zu Victron GX über Modbus TCP",
-          "ru": "Соединение с Victron GX Modbus TCP",
-          "pt": "Ligação ao Victron GX Modbus TCP",
-          "nl": "Verbinding met Victron GX Modbus TCP",
-          "fr": "Connexion à Victron GX Modbus TCP",
-          "it": "Connessione a Victron GX Modbus TCP",
-          "es": "Conexión a Victron GX Modbus TCP",
-          "pl": "Połączenie z Victron GX Modbus TCP",
-          "uk": "З'єднання з Victron GX Modbus TCP",
-          "zh-cn": "Victron GX Modbus TCP 连接"
+    "common": {
+        "name": "eseecloud-local",
+        "version": "0.2.4",
+        "news": {
+            "0.2.4": {
+                "en": "Object names translated into all 11 ioBroker languages",
+                "de": "Objektnamen in alle 11 ioBroker-Sprachen übersetzt",
+                "ru": "Имена объектов переведены на все 11 языков ioBroker",
+                "pt": "Nomes dos objetos traduzidos para as 11 línguas do ioBroker",
+                "nl": "Objectnamen vertaald in alle 11 ioBroker-talen",
+                "fr": "Noms des objets traduits dans les 11 langues ioBroker",
+                "it": "Nomi degli oggetti tradotti in tutte le 11 lingue di ioBroker",
+                "es": "Nombres de objetos traducidos a los 11 idiomas de ioBroker",
+                "pl": "Nazwy obiektów przetłumaczone na wszystkie 11 języków ioBroker",
+                "uk": "Назви об'єктів перекладено всіма 11 мовами ioBroker",
+                "zh-cn": "对象名称已翻译为全部 11 种 ioBroker 语言"
+            },
+            "0.2.3": {
+                "en": "Review findings fixed: English texts, translated web player and admin table, used resources registration, info.connection checks the login, names and settings kept on restart",
+                "de": "Review-Hinweise umgesetzt: englische Texte, übersetzter Web-Player und Admin-Tabelle, Registrierung belegter Ressourcen, info.connection prüft die Anmeldung, Namen und Einstellungen bleiben beim Neustart erhalten",
+                "ru": "Исправлены замечания ревью: английские тексты, переведённые веб-плеер и таблица в админке, регистрация используемых ресурсов, info.connection проверяет вход, имена и настройки сохраняются при перезапуске",
+                "pt": "Correções da revisão: textos em inglês, leitor web e tabela de administração traduzidos, registo de recursos utilizados, info.connection verifica o login, nomes e definições mantidos ao reiniciar",
+                "nl": "Reviewpunten opgelost: Engelse teksten, vertaalde webspeler en admintabel, registratie van gebruikte resources, info.connection controleert de aanmelding, namen en instellingen blijven behouden bij herstart",
+                "fr": "Remarques de la revue corrigées : textes en anglais, lecteur web et tableau admin traduits, enregistrement des ressources utilisées, info.connection vérifie la connexion, noms et réglages conservés au redémarrage",
+                "it": "Correzioni dalla revisione: testi in inglese, lettore web e tabella admin tradotti, registrazione delle risorse usate, info.connection verifica l'accesso, nomi e impostazioni mantenuti al riavvio",
+                "es": "Correcciones de la revisión: textos en inglés, reproductor web y tabla de administración traducidos, registro de recursos usados, info.connection comprueba el inicio de sesión, nombres y ajustes conservados al reiniciar",
+                "pl": "Poprawki z przeglądu: teksty po angielsku, przetłumaczony odtwarzacz WWW i tabela w adminie, rejestracja używanych zasobów, info.connection sprawdza logowanie, nazwy i ustawienia zachowane po restarcie",
+                "uk": "Виправлено зауваження рев'ю: англійські тексти, перекладені веб-плеєр і таблиця в адмінці, реєстрація використаних ресурсів, info.connection перевіряє вхід, імена та налаштування зберігаються під час перезапуску",
+                "zh-cn": "修复审核问题：英文文本、已翻译的网页播放器和管理表格、注册已占用资源、info.connection 检查登录、重启后保留名称和设置"
+            },
+            "0.2.2": {
+                "en": "Timers are managed by the adapter (cleaned up on stop); repository checker findings fixed",
+                "de": "Timer werden über den Adapter verwaltet (beim Stoppen aufgeräumt); Hinweise des Repository-Checkers behoben",
+                "ru": "Таймеры управляются адаптером (очищаются при остановке); исправлены замечания проверки репозитория",
+                "pt": "Os temporizadores são geridos pelo adaptador (limpos ao parar); corrigidas as indicações do verificador do repositório",
+                "nl": "Timers worden door de adapter beheerd (opgeruimd bij stoppen); meldingen van de repository-checker opgelost",
+                "fr": "Les minuteries sont gérées par l'adaptateur (nettoyées à l'arrêt) ; remarques du vérificateur de dépôt corrigées",
+                "it": "I timer sono gestiti dall'adattatore (rimossi all'arresto); corrette le segnalazioni del controllo del repository",
+                "es": "Los temporizadores los gestiona el adaptador (se limpian al detenerse); corregidos los avisos del comprobador del repositorio",
+                "pl": "Timery są zarządzane przez adapter (czyszczone przy zatrzymaniu); poprawiono uwagi narzędzia sprawdzającego repozytorium",
+                "uk": "Таймери керуються адаптером (очищаються під час зупинки); виправлено зауваження перевірки репозиторію",
+                "zh-cn": "定时器由适配器管理（停止时自动清理）；修复仓库检查器提示的问题"
+            },
+            "0.2.1": {
+                "en": "Preparation for public npm release.",
+                "de": "Vorbereitung der öffentlichen npm-Veröffentlichung.",
+                "ru": "Подготовка к публичной публикации npm.",
+                "pt": "Preparação para publicação pública no npm.",
+                "nl": "Voorbereiding voor openbare npm-publicatie.",
+                "fr": "Préparation de la publication publique sur npm.",
+                "it": "Preparazione per la pubblicazione pubblica su npm.",
+                "es": "Preparación para la publicación pública en npm.",
+                "pl": "Przygotowanie do publicznej publikacji w npm.",
+                "uk": "Підготовка до публічної публікації npm.",
+                "zh-cn": "准备在 npm 上公开发布。"
+            }
         },
-        "type": "boolean",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
-    }
-  ],
-  "encryptedNative": [
-    "vrmToken"
-  ],
-  "protectedNative": [
-    "vrmToken"
-  ]
+        "titleLang": {
+            "en": "EseeCloud Local",
+            "de": "EseeCloud Local",
+            "ru": "EseeCloud Local",
+            "pt": "EseeCloud Local",
+            "nl": "EseeCloud Local",
+            "fr": "EseeCloud Local",
+            "it": "EseeCloud Local",
+            "es": "EseeCloud Local",
+            "pl": "EseeCloud Local",
+            "uk": "EseeCloud Local",
+            "zh-cn": "EseeCloud Local"
+        },
+        "desc": {
+            "en": "Local KP2P camera streams from EseeCloud NVRs without cloud",
+            "de": "Lokale KP2P-Kamerastreams von EseeCloud-NVRs ohne Cloud",
+            "ru": "Локальные потоки камер KP2P с NVR EseeCloud без облака",
+            "pt": "Streams locais de câmaras KP2P de NVRs EseeCloud sem nuvem",
+            "nl": "Lokale KP2P-camerastreams van EseeCloud-NVR's zonder cloud",
+            "fr": "Flux de caméras KP2P locaux depuis les NVR EseeCloud sans cloud",
+            "it": "Stream locali di telecamere KP2P dai NVR EseeCloud senza cloud",
+            "es": "Streams locales de cámaras KP2P de NVR EseeCloud sin nube",
+            "pl": "Lokalne strumienie kamer KP2P z rejestratorów EseeCloud bez chmury",
+            "uk": "Локальні потоки камер KP2P з NVR EseeCloud без хмари",
+            "zh-cn": "无需云端的 EseeCloud NVR 本地 KP2P 摄像头流"
+        },
+        "authors": [
+            "FreeProgrammer1 <freeprogrammer1@mail.de>"
+        ],
+        "keywords": [
+            "camera",
+            "nvr",
+            "kp2p",
+            "eseecloud",
+            "mjpeg",
+            "ptz",
+            "local"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "eseecloud-local.svg",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/FreeProgrammer1/ioBroker.eseecloud-local/main/admin/eseecloud-local.svg",
+        "readme": "https://github.com/FreeProgrammer1/ioBroker.eseecloud-local/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "multimedia",
+        "compact": false,
+        "connectionType": "local",
+        "dataSource": "poll",
+        "messagebox": true,
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "docs": {
+            "en": "README.md",
+            "de": "doc/de/README.md"
+        },
+        "declareUsedResources": true,
+        "stopTimeout": 7000
+    },
+    "native": {
+        "host": "",
+        "port": 10000,
+        "user": "admin",
+        "password": "",
+        "bind": "0.0.0.0",
+        "webPort": 8095,
+        "publicHost": "",
+        "accessKey": "",
+        "maxSessions": 2,
+        "outputFps": 5,
+        "idleSeconds": 15,
+        "cameras": [
+            {
+                "channel": 1,
+                "name": "Camera 1",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 2,
+                "name": "Camera 2",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 3,
+                "name": "Camera 3",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 4,
+                "name": "Camera 4",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 5,
+                "name": "Camera 5",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 6,
+                "name": "Camera 6",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 7,
+                "name": "Camera 7",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 8,
+                "name": "Camera 8",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 9,
+                "name": "Camera 9",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            },
+            {
+                "channel": 10,
+                "name": "Camera 10",
+                "quality": "sd",
+                "activationMode": "auto",
+                "ptzPolicy": "auto"
+            }
+        ],
+        "autoScan": true,
+        "autoActivate": true,
+        "scanChannels": 10,
+        "scanTimeout": 10,
+        "nvrHttpPort": 80,
+        "inventoryInterval": 30,
+        "useInventory": true,
+        "ptzEnabled": true
+    },
+    "encryptedNative": [
+        "password",
+        "accessKey"
+    ],
+    "protectedNative": [
+        "password",
+        "accessKey"
+    ],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Information",
+                    "de": "Informationen",
+                    "ru": "Информация",
+                    "pt": "Informação",
+                    "nl": "Informatie",
+                    "fr": "Informations",
+                    "it": "Informazioni",
+                    "es": "Información",
+                    "pl": "Informacje",
+                    "uk": "Інформація",
+                    "zh-cn": "信息"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "NVR reachable and login accepted",
+                    "de": "NVR erreichbar und Anmeldung akzeptiert",
+                    "ru": "NVR доступен и вход выполнен",
+                    "pt": "NVR acessível e login aceite",
+                    "nl": "NVR bereikbaar en aanmelding geaccepteerd",
+                    "fr": "NVR joignable et connexion acceptée",
+                    "it": "NVR raggiungibile e accesso accettato",
+                    "es": "NVR accesible e inicio de sesión aceptado",
+                    "pl": "NVR osiągalny i logowanie zaakceptowane",
+                    "uk": "NVR доступний і вхід прийнято",
+                    "zh-cn": "NVR 可访问且登录已接受"
+                },
+                "type": "boolean",
+                "role": "indicator.connected",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.scan",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Start channel search",
+                    "de": "Kanalsuche starten",
+                    "ru": "Запустить поиск каналов",
+                    "pt": "Iniciar pesquisa de canais",
+                    "nl": "Kanaalzoeken starten",
+                    "fr": "Lancer la recherche de canaux",
+                    "it": "Avvia ricerca canali",
+                    "es": "Iniciar búsqueda de canales",
+                    "pl": "Rozpocznij wyszukiwanie kanałów",
+                    "uk": "Запустити пошук каналів",
+                    "zh-cn": "开始通道搜索"
+                },
+                "type": "boolean",
+                "role": "button",
+                "read": false,
+                "write": true,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.scanning",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Channel search running",
+                    "de": "Kanalsuche läuft",
+                    "ru": "Поиск каналов выполняется",
+                    "pt": "Pesquisa de canais em curso",
+                    "nl": "Kanaalzoeken actief",
+                    "fr": "Recherche de canaux en cours",
+                    "it": "Ricerca canali in corso",
+                    "es": "Búsqueda de canales en curso",
+                    "pl": "Wyszukiwanie kanałów w toku",
+                    "uk": "Пошук каналів триває",
+                    "zh-cn": "通道搜索进行中"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.scanProgress",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Channel search progress",
+                    "de": "Fortschritt Kanalsuche",
+                    "ru": "Ход поиска каналов",
+                    "pt": "Progresso da pesquisa de canais",
+                    "nl": "Voortgang kanaalzoeken",
+                    "fr": "Progression de la recherche de canaux",
+                    "it": "Avanzamento ricerca canali",
+                    "es": "Progreso de la búsqueda de canales",
+                    "pl": "Postęp wyszukiwania kanałów",
+                    "uk": "Хід пошуку каналів",
+                    "zh-cn": "通道搜索进度"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.detectedCount",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Confirmed camera channels",
+                    "de": "Bestätigte Kamerakanäle",
+                    "ru": "Подтверждённые каналы камер",
+                    "pt": "Canais de câmara confirmados",
+                    "nl": "Bevestigde camerakanalen",
+                    "fr": "Canaux de caméra confirmés",
+                    "it": "Canali telecamera confermati",
+                    "es": "Canales de cámara confirmados",
+                    "pl": "Potwierdzone kanały kamer",
+                    "uk": "Підтверджені канали камер",
+                    "zh-cn": "已确认的摄像头通道"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.inventoryAvailable",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "HTTP camera list available",
+                    "de": "HTTP-Kameraliste verfügbar",
+                    "ru": "HTTP-список камер доступен",
+                    "pt": "Lista de câmaras HTTP disponível",
+                    "nl": "HTTP-cameralijst beschikbaar",
+                    "fr": "Liste HTTP des caméras disponible",
+                    "it": "Elenco telecamere HTTP disponibile",
+                    "es": "Lista de cámaras HTTP disponible",
+                    "pl": "Lista kamer HTTP dostępna",
+                    "uk": "HTTP-список камер доступний",
+                    "zh-cn": "HTTP 摄像头列表可用"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.statusAvailable",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "HTTP status available",
+                    "de": "HTTP-Status verfügbar",
+                    "ru": "HTTP-статус доступен",
+                    "pt": "Estado HTTP disponível",
+                    "nl": "HTTP-status beschikbaar",
+                    "fr": "État HTTP disponible",
+                    "it": "Stato HTTP disponibile",
+                    "es": "Estado HTTP disponible",
+                    "pl": "Stan HTTP dostępny",
+                    "uk": "HTTP-стан доступний",
+                    "zh-cn": "HTTP 状态可用"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.configuredCount",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Configured cameras",
+                    "de": "Konfigurierte Kameras",
+                    "ru": "Настроенные камеры",
+                    "pt": "Câmaras configuradas",
+                    "nl": "Geconfigureerde camera's",
+                    "fr": "Caméras configurées",
+                    "it": "Telecamere configurate",
+                    "es": "Cámaras configuradas",
+                    "pl": "Skonfigurowane kamery",
+                    "uk": "Налаштовані камери",
+                    "zh-cn": "已配置的摄像头"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.onlineCount",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Online according to NVR",
+                    "de": "Laut NVR online",
+                    "ru": "В сети по данным NVR",
+                    "pt": "Online segundo o NVR",
+                    "nl": "Online volgens NVR",
+                    "fr": "En ligne selon le NVR",
+                    "it": "Online secondo il NVR",
+                    "es": "En línea según el NVR",
+                    "pl": "Online według NVR",
+                    "uk": "Онлайн за даними NVR",
+                    "zh-cn": "NVR 显示在线"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.ptzDiscovery",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "PTZ / preset: read-only NVR diagnostics",
+                    "de": "PTZ / Preset: lesende NVR-Diagnose",
+                    "ru": "PTZ / предустановки: диагностика NVR (только чтение)",
+                    "pt": "PTZ / predefinições: diagnóstico do NVR (só leitura)",
+                    "nl": "PTZ / presets: NVR-diagnose (alleen lezen)",
+                    "fr": "PTZ / préréglages : diagnostic NVR (lecture seule)",
+                    "it": "PTZ / preset: diagnostica NVR (sola lettura)",
+                    "es": "PTZ / presets: diagnóstico del NVR (solo lectura)",
+                    "pl": "PTZ / presety: diagnostyka NVR (tylko odczyt)",
+                    "uk": "PTZ / пресети: діагностика NVR (лише читання)",
+                    "zh-cn": "PTZ / 预置位：NVR 只读诊断"
+                },
+                "type": "string",
+                "role": "json",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        }
+    ]
 }
